@@ -1415,8 +1415,11 @@ mod tests {
     #[gpui::test]
     fn dragging_past_the_edge_scrolls(cx: &mut TestAppContext) {
         let mut f = Fixture::new("autoscroll", &[FIRST; 6], cx);
-        // The scrollbar is not text.
-        f.cx.simulate_click(point(px(427.), px(300.)), Modifiers::default());
+        // The scrollbar is not text. On Linux it only appears under the pointer.
+        let bar = point(px(427.), px(300.));
+        f.cx.simulate_mouse_move(bar, None, Modifiers::default());
+        f.cx.run_until_parked();
+        f.cx.simulate_click(bar, Modifiers::default());
         assert!(f.viewer.read_with(f.cx, |v, _| v.selection.is_none() && v.drag.is_none()));
 
         f.update(|v, cx| v.scroll_by(-1e6, cx));

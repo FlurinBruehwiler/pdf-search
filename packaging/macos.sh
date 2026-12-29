@@ -8,7 +8,7 @@ contents="$out/PDF Search.app/Contents"
 version="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)"
 mkdir -p "$contents/MacOS" "$contents/Resources"
 cp target/release/pdf-search "$contents/MacOS/"
-sips -s format icns assets/icon.png --out "$contents/Resources/icon.icns" >/dev/null
+cp assets/icon.icns "$contents/Resources/"
 cat > "$contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
