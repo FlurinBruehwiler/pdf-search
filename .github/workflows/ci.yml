@@ -55,8 +55,7 @@ jobs:
         shell: bash
         run: |
           mkdir out
-          cp target/release/pdf-search.exe "PDF Search.exe"
-          7z a out/pdf-search-windows-x64.zip "PDF Search.exe" README.md
+          cp target/release/pdf-search.exe out/pdf-search-windows-x64.exe
 
       # Archives, because an artifact on its own loses the executable bit.
       - name: Package (Linux)
@@ -78,7 +77,7 @@ jobs:
           path: out
           if-no-files-found: error
 
-  # A tag such as v0.1.0 becomes a release with the three archives.
+  # A tag such as v0.1.0 becomes a release with a download for each system.
   release:
     if: startsWith(github.ref, 'refs/tags/')
     needs: build
